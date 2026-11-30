@@ -1,0 +1,122 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Checkpoint: початкова стадія */
+
+/* 1. Внутрішні відступи обгортки та початкові розміри іконок */
+.addresses-wrapper {
+  padding: 20px;
+  /* 10. Блоки розміщуються в рядок (flex з переносом, щоб працювало для 6 і більше карток) */
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.address__icon {
+  width: 70px;
+}
+
+.address__status {
+  width: 32px;
+}
+
+/* 2. Початковий чорновий стиль блоку з адресою */
+.address {
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+  padding: 40px 20px;
+  border-radius: 10px;
+  font-style: normal; /* тег address за замовчуванням курсивний */
+  background-color: #FFE4C4;
+  /* 5. Блок адреси - контейнер для абсолютно позиціонованих кнопок */
+  position: relative;
+  /* 10. Ширина 32% і зовнішні відступи 1% з усіх боків */
+  width: 32%;
+  margin: 1%;
+}
+
+/* Checkpoint: Задано початковий чорновий стиль блоку адреси */
+
+/* 3. Кнопка видалення адреси */
+.address__delete-btn {
+  background-color: #FF8E50;
+  color: white;
+  text-decoration: none;
+  font-size: 36px;
+  line-height: 20px;
+  padding: 10px;
+  font-weight: bold;
+  border-radius: 0 10px 0 10px;
+  /* 5. Позиціювання: відступ від краю блоку 10px */
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+/* 4. Зміна фону кнопки при наведенні */
+.address__delete-btn:hover {
+  background-color: #FFD050;
+}
+
+/* Checkpoint: Застилемо кнопку для видалення адреси */
+
+/* 5. Іконка статусу - абсолютне позиціювання в нижньому правому куті */
+.address__status {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+}
+
+/* Checkpoint: Позиціювання кнопки видалення та іконки статусу */
+
+/* 6. strong - рядковий (inline) елемент, тому вертикальні відступи на нього не діють
+   і розриву немає. Робимо його блочним, щоб з'явився розрив і відступ 10px */
+.address__header {
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* 7. Іконка ліворуч, текст обтікає праворуч, відступ справа 10px */
+.address__icon {
+  float: left;
+  margin-right: 10px;
+}
+
+/* Checkpoint: Позиціювання іконки адреси і заголовку */
+
+/* 8-9. Зміни тільки в HTML (title для підказок, 3 блоки адрес без зайвих іконок статусу) */
+
+/* Checkpoint: Редагування HTML: 3 блоки і видалення зайвих статусів */
+
+/* 11. Суми ширин 3 блоків з відступами 102%, тому прибираємо лівий відступ у першого
+   і правий у останнього блоку в рядку; кольори - для контролю.
+   Додаткове завдання: щоб працювало для 6+ карток, замість :first-child і :last-child
+   використано :nth-child(3n+1) і :nth-child(3n) */
+.address:nth-child(3n + 1) {
+  margin-left: 0;
+  background-color: #F0FFC1;
+}
+
+.address:nth-child(3n) {
+  margin-right: 0;
+  background-color: #B6FFDA;
+}
+
+/* Checkpoint: Розміщуємо адреси у один рядок */
+
+/* 12. Зміна фону блоку адреси при наведенні */
+.address:hover {
+  background-color: #F3F3F3;
+}
+
+/* 13. Мобільний вигляд: блок на всю ширину, зовнішні відступи 0, крім нижнього - 20px */
+@media (max-width: 767px) {
+  .address {
+    width: 100%;
+    margin: 0 0 20px 0;
+  }
+}
+
+/* Checkpoint: Виконане завдання (мобільний вигляд) */
+/* Checkpoint: Виконане завдання (десктопний вигляд) */
